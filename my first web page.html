@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Virtual Technology(VI)</title>
+  <meta name="description" content="Virtual Technology (VI): a clean, modern hub for quick access to your favorite websites. Replace the # links with your URLs." />
+  <style>
+  /* Default colors (dark mode) */
+:root body {
+  transition: all 0.3s ease;
+}{
+  --bg: #0b1220;
+  --card: #0f172a;
+  --card-2: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #60a5fa;
+  --accent-2: #a78bfa;
+  --ring: rgba(96,165,250,.35);
+  --grad: linear-gradient(135deg, rgba(96,165,250,.2), rgba(167,139,250,.2));
+}
+
+/* Light mode overrides */
+body.light {
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --card-2: #f9fafb;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #3b82f6;
+  --accent-2: #8b5cf6;
+  --ring: rgba(59,130,246,.2);
+  --grad: linear-gradient(135deg, rgba(59,130,246,.2), rgba(139,92,246,.2));
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--accent);
+  border: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  z-index: 50;
+  transition: background 0.3s ease;
+}
+.theme-toggle:hover {
+  background: var(--accent-2);
+}
+    :root{
+      --bg: #0b1220;
+      --card: #0f172a;
+      --card-2: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --accent-2:#a78bfa;
+      --ring: rgba(96,165,250,.35);
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.45);
+      --grad: linear-gradient(135deg, rgba(96,165,250,.2), rgba(167,139,250,.2));
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+      color:var(--text); background:radial-gradient(1200px 600px at 15% -10%, rgba(96,165,250,.12), transparent 50%),
+                         radial-gradient(800px 400px at 120% 10%, rgba(167,139,250,.12), transparent 40%),
+                         var(--bg);
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1180px; margin:0 auto; padding:0 20px}/* Header */
+header{
+  position:sticky; top:0; z-index:20; backdrop-filter:saturate(140%) blur(10px);
+  background:linear-gradient(to bottom, rgba(11,18,32,.8), rgba(11,18,32,.35));
+  border-bottom:1px solid rgba(255,255,255,.06); box-shadow:var(--shadow);
+}
+.nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+.brand{display:flex; align-items:center; gap:12px}
+.logo{
+  display:grid; place-items:center; width:42px; height:42px; border-radius:12px;
+  background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  color:white; font-weight:800; letter-spacing:.5px; box-shadow: 0 6px 18px var(--ring);
+}
+.brand h1{font-size:18px; margin:0}
+nav ul{display:flex; list-style:none; gap:18px; padding:0; margin:0}
+nav a{padding:8px 12px; border-radius:10px; color:var(--muted)}
+nav a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+
+/* Hero */
+.hero{padding:64px 0 28px}
+.hero .wrap{display:grid; grid-template-columns:1.1fr .9fr; gap:28px}
+.headline{font-size:42px; line-height:1.1; margin:.2rem 0 1rem; letter-spacing:.2px}
+.tag{display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--muted);
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); padding:6px 10px; border-radius:999px}
+.sub{font-size:16px; color:var(--muted); max-width:55ch}
+.panel{
+  background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius);
+  padding:22px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.panel::after{content:""; position:absolute; inset:0; background:var(--grad); pointer-events:none}
+
+/* Quick Links Grid */
+.grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px}
+.card{
+  background:var(--card-2); border:1px solid rgba(255,255,255,.07); border-radius:18px; padding:18px;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover{transform:translateY(-3px); box-shadow:0 16px 40px rgba(0,0,0,.45); border-color:rgba(96,165,250,.45)}
+.card small{color:var(--muted)}
+.card h3{margin:.4rem 0 .6rem; font-size:18px}
+.card .cta{display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--accent)}
+.chip{display:inline-flex; gap:6px; align-items:center; font-size:12px; padding:4px 8px; border-radius:999px; border:1px solid rgba(255,255,255,.08); color:var(--muted)}
+
+/* Sections */
+section{padding:34px 0}
+.section-title{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px}
+.section-title h2{margin:0; font-size:20px}
+.links{display:grid; grid-template-columns:repeat(4, 1fr); gap:14px}
+.link{
+  padding:14px; border-radius:14px; background:rgba(255,255,255,.04);
+  border:1px dashed rgba(255,255,255,.15);
+}
+.link:hover{border-style:solid; border-color:var(--accent)}
+.link b{display:block; margin-bottom:6px}
+.hint{display:block; font-size:12px; color:var(--muted)}
+
+/* Footer */
+footer{padding:28px 0 60px; color:var(--muted)}
+
+/* Responsive */
+@media (max-width: 980px){.hero .wrap{grid-template-columns:1fr}}
+@media (max-width: 880px){.grid{grid-template-columns:repeat(2, 1fr)} .links{grid-template-columns:repeat(2, 1fr)}}
+@media (max-width: 520px){.grid{grid-template-columns:1fr} .links{grid-template-columns:1fr} .headline{font-size:34px}}
+
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-label="VI logo">VI</div>
+        <h1>Virtual Technology</h1>
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#quick-links">Quick Links</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>  <main id="home" class="container">
+    <!-- Hero / Intro -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="tag">👾 Virtual Invention (VI)</span>
+          <h2 class="headline">Your Tech Gateway to the Web</h2>
+          <p class="sub">Welcome to <strong>Virtual Technology</strong> by <strong>Virtual Invention (VI)</strong> — a sleek hub that gathers your most important websites in one place. Replace the placeholder links below with your own destinations.</p>
+        </div>
+        <div class="panel" role="img" aria-label="Abstract technology panel">
+          <p style="margin:0; color:var(--muted); line-height:1.6">Tip: In the code, search for <code>#</code> and replace with your real URLs. Each card and link has a clear comment so you can quickly edit.
+          <br/><br/>Everything here is built with just <strong>HTML + CSS</strong> — responsive, fast, and ready to deploy.</p>
+        </div>
+      </div>
+    </section><!-- Quick Links Cards -->
+<section id="quick-links" aria-labelledby="quick-links-title">
+  <div class="section-title">
+    <h2 id="quick-links-title">Quick Links</h2>
+    <span class="chip" title="Edit these with your own URLs">Placeholders • Editable</span>
+  </div>
+  <div class="grid">
+    <!-- CARD 1 -->
+    <article class="card" aria-label="Primary Link 1">
+      <small>Featured</small>
+      <h3>Movies</h3>
+      <!-- TODO: Replace '#' with your URL -->
+      <a class="cta" href="https://Goojara.to" target="_blank" rel="noopener">Open Website →</a>
+    </article>
+    <!-- CARD 2 -->
+    <article class="card" aria-label="Primary Link 2">
+      <small>Featured</small>
+      <h3>PPSSPP GAMES</h3>
+      <!-- TODO: Replace '#' with your URL -->
+      <a class="cta" href="https://www.emlatorgames.net" target="_blank" rel="noopener">Open Website →</a>
+    </article>
+    <!-- CARD 3 -->
+    <article class="card" aria-label="Primary Link 3">
+      <small>Featured</small>
+      <h3>Music and Youtube video download</h3>
+      <!-- TODO: Replace '#' with your URL -->
+      <a class="cta" href="https://convertezilla.com" target="_blank" rel="noopener">Open Website →</a>
+    </article>
+    <!-- CARD 4 -->
+    <article class="card" aria-label="Primary Link 4">
+      <small>Tools</small>
+      <h3>Productivity Suite</h3>
+      <!-- TODO: Replace '#' with your URL -->
+      <a class="cta" href="#" target="_blank" rel="noopener">Launch Tool →</a>
+    </article>
+    <!-- CARD 5 -->
+    <article class="card" aria-label="Primary Link 5">
+      <small>Social</small>
+      <h3>Community Hub</h3>
+      <!-- TODO: Replace '#' with your URL -->
+      <a class="cta" href="#" target="_blank" rel="noopener">Visit Community →</a>
+    </article>
+    <!-- CARD 6 -->
+    <article class="card" aria-label="Primary Link 1">
+      <small>Featured</small>
+      <h3>Andriod mod games</h3>
+      <!-- TODO: Replace '#' with your URL -->
+      <a class="cta" href="https://5play.org" target="_blank" rel="noopener">Open Website →</a>
+    </article>
+    <!-- CARD 7 -->
+    <article class="card" aria-label="Primary Link 6">
+      <small>Docs</small>
+      <h3>Knowledge Base</h3>
+      <!-- TODO: Replace '#' with your URL -->
+      <a class="cta" href="#" target="_blank" rel="noopener">Read Docs →</a>
+    </article>
+  </div>
+</section>
+
+<!-- Categories -->
+<section id="categories" aria-labelledby="categories-title">
+  <div class="section-title">
+    <h2 id="categories-title">Categories</h2>
+    <span class="chip">Add / Remove as needed</span>
+  </div>
+
+  <!-- Category: Social -->
+  <h3 style="margin:6px 0 10px">Social & Community</h3>
+  <div class="links" role="list">
+    <!-- TODO: Replace '#' with your URLs -->
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Social #1</b><span class="hint">Add your URL →</span></a>
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Social #2</b><span class="hint">Add your URL →</span></a>
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Forum #1</b><span class="hint">Add your URL →</span></a>
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Chat / Discord</b><span class="hint">Add your URL →</span></a>
+  </div>
+
+  <!-- Category: News -->
+  <h3 style="margin:18px 0 10px">Technology & News</h3>
+  <div class="links" role="list">
+    <!-- TODO: Replace '#' with your URLs -->
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Tech News #1</b><span class="hint">Add your URL →</span></a>
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Developer Blog</b><span class="hint">Add your URL →</span></a>
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Company Announcements</b><span class="hint">Add your URL →</span></a>
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Releases / Changelog</b><span class="hint">Add your URL →</span></a>
+  </div>
+
+  <!-- Category: Learn -->
+  <h3 style="margin:18px 0 10px">Learning & Docs</h3>
+  <div class="links" role="list">
+    <!-- TODO: Replace '#' with your URLs -->
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Tutorials</b><span class="hint">Add your URL →</span></a>
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>API Reference</b><span class="hint">Add your URL →</span></a>
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Guides</b><span class="hint">Add your URL →</span></a>
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Examples</b><span class="hint">Add your URL →</span></a>
+  </div>
+
+  <!-- Category: Gaming / Tools -->
+  <h3 style="margin:18px 0 10px">Gaming & Tools</h3>
+  <div class="links" role="list">
+    <!-- TODO: Replace '#' with your URLs -->
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Game Portal</b><span class="hint">Add your URL →</span></a>
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Mods / Assets</b><span class="hint">Add your URL →</span></a>
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Analytics Dashboard</b><span class="hint">Add your URL →</span></a>
+    <a class="link" href="#" target="_blank" rel="noopener" role="listitem"><b>Bug Tracker</b><span class="hint">Add your URL →</span></a>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" aria-labelledby="about-title">
+  <div class="section-title"><h2 id="about-title">About VI</h2></div>
+  <div class="panel">
+    <p style="margin:0; line-height:1.7"><strong>Virtual Invention (VI)</strong> builds experiences that blend <em>magic,engineering</em> and <em>technology</em>. The <strong>Virtual Technology</strong> hub is a lightweight landing page you can host anywhere. Customize the link titles and replace each <code>#</code> with your real URLs. Duplicate cards or sections as needed.</p>
+  </div>
+</section>
+
+<!-- Contact (static) -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="section-title"><h2 id="contact-title">Contact</h2></div>
+  <div class="panel">
+    <p style="margin:0; color:var(--muted)">This is a static HTML/CSS template — wire it to your contact method of choice.
+    <br/>Examples:
+    <ul style="margin:.6rem 0 0; padding-left:1.1rem; color:var(--muted)">
+      <li>Replace with a mailto link: <code>&lt;a href=&quot;mailto:you@vi.co&quot;&gt;Email VI&lt;/a&gt;</code></li>
+      <li>Or embed a simple form service (when you add JS/server).</li>
+    </ul>
+    </p>
+  </div>
+</section>
+
+  </main>  <footer>
+    <div class="container">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:space-between">
+        <p style="margin:0">© <span id="year"></span> Virtual Invention (VI). All rights reserved.</p>
+        <p style="margin:0">Built with HTML & CSS • Virtual Technology</p>
+      </div>
+    </div>
+  </footer>  <!-- No JS required, but this tiny inline sets the year without external scripts (optional). -->  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script><!-- Theme Toggle Button -->
+<button class="theme-toggle" onclick="document.body.classList.toggle('light')">
+  Toggle Light/Dark
+</button></body>
+</html>
